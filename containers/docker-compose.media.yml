@@ -1,0 +1,220 @@
+services:
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    networks:
+      - homelab
+    cpus: "0.25"
+    cpu_shares: 512
+    mem_limit: 1g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
+    restart: unless-stopped
+    ports:
+      - 6767:6767
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/bazarr:/config
+      - /home/jeremy/Server/Mounts:/media
+    depends_on:
+      radarr:
+        condition: service_started
+      sonarr:
+        condition: service_started
+
+
+  fileflows:
+    image: revenz/fileflows:latest
+    container_name: fileflows
+    networks:
+      - homelab
+    cpus: "8.0"
+    cpu_shares: 1024
+    # cpuset: "8-11"  # removed: pinning to 4 cores was starving transcoding jobs
+    mem_limit: 8g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
+    # blkio_config removed: 50mb/s cap was bottlenecking reads during transcode
+    # re-enable if disk pressure returns:
+    # blkio_config:
+    #   device_read_bps:
+    #     - path: /dev/sda
+    #       rate: '100mb'
+    #   device_write_bps:
+    #     - path: /dev/sda
+    #       rate: '100mb'
+    ports:
+      - 19200:5000
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+      TempPathHost: /home/jeremy/Server/FFTemp
+    volumes:
+      - /home/jeremy/Server/FFTemp:/temp
+      - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/appdata:/app/Data
+      - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/logs:/app/Logs
+      - /home/jeremy/Server/Mounts:/media
+      - /home/jeremy/Server/Music:/music
+      - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/config:/config
+      - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/common:/app/common
+      - /home/jeremy/Gimp/Posters:/posters
+      - /home/jeremy/Server/Downloads/TubeSync:/TubeSync
+      - /home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/images:/kometa_files_images
+    restart: unless-stopped
+    devices:
+      - /dev/dri:/dev/dri
+
+
+
+  plex:
+    image: plexinc/pms-docker:latest
+    container_name: plex
+    network_mode: "host"
+#    cpus: "8"
+#    cpu_shares: 1024
+#    cpuset: "0-7"
+    mem_limit: 8g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
+    restart: unless-stopped
+    # ports:
+    #    - 32400:32400
+    environment:
+      - HOSTNAME=mediacenter
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - VERSION=docker
+      - PLEX_CLAIM=claim-FPtp55jQXZWSdiBpGuwz
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/plex/config:/config
+      - /home/jeremy/Server/Configs/containers/mediaserver/plex/temp:/transcode
+      - /home/jeremy/Server/Mounts:/media
+      - /home/jeremy/Server/Music:/music
+    devices:
+      - /dev/dri:/dev/dri
+      - /dev/bus/usb:/dev/bus/usb
+
+
+
+  radarr:
+    image: lscr.io/linuxserver/radarr:develop
+    container_name: radarr
+    networks:
+      - homelab
+    cpus: "1.0"
+    cpu_shares: 768
+    mem_limit: 1g
+    ports:
+      - 7878:7878
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/radarr:/config
+      - /home/jeremy/Server/Downloads/Complete/Movies:/finished/Movies
+      - /home/jeremy/Server/Mounts:/media
+    restart: unless-stopped
+
+
+
+  renamarr:
+    image: ghcr.io/hollanbm/renamarr:latest
+    container_name: renamarr
+    networks:
+      - homelab
+    cpus: "0.25"
+    cpu_shares: 256
+    mem_limit: 512m
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/renamearr/config.yml:/config/config.yml:ro
+      - /home/jeremy/Server/Configs/containers/mediaserver/renamearr:/config/
+    depends_on:
+      plex:
+        condition: service_started
+      radarr:
+        condition: service_started
+      sonarr:
+        condition: service_started
+    restart: unless-stopped
+
+
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:develop
+    container_name: sonarr
+    networks:
+      - homelab
+    cpus: "1.0"
+    cpu_shares: 768
+    mem_limit: 1g
+    ports:
+      - 8989:8989
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/sonarr:/config
+      - /home/jeremy/Server/Downloads/Complete/Series:/finished/Shows
+      - /home/jeremy/Server/Mounts:/media
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
+
+
+  tubesync:
+    container_name: tubesync
+    image: ghcr.io/meeb/tubesync:latest
+    networks:
+      - homelab
+    cpus: "0.25"
+    cpu_shares: 512
+    mem_limit: 2g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
+    restart: unless-stopped
+    ports:
+      - 4848:4848
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/tubesync:/config
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true
