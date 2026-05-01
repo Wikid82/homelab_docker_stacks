@@ -1,5 +1,17 @@
 services:
 
+
+  orthrus:
+    image: wikid82/orthrus:beta
+    container_name: orthrus
+    environment:
+      - ORTHRUS_SERVER_URL=wss://100.98.12.109:8787
+      - ORTHRUS_AGENT_ID=ba4cc142-f85a-4dc2-beeb-af2f004fe4c7
+      - ORTHRUS_AUTH_KEY=ch_orthrus_be3733e78a412da5e7988814bd0fd6d58c92f9d3a866232acf400ab96e3a218f
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+
   #Run this service on your REMOTE servers (not the one running CPMP)
   # to allow CPMP to discover containers running there.
   docker-socket-proxy:
