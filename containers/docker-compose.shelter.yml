@@ -6,8 +6,8 @@ services:
     container_name: orthrus
     environment:
       - ORTHRUS_SERVER_URL=wss://100.98.12.109:8787
-      - ORTHRUS_AGENT_ID=ba4cc142-f85a-4dc2-beeb-af2f004fe4c7
-      - ORTHRUS_AUTH_KEY=ch_orthrus_be3733e78a412da5e7988814bd0fd6d58c92f9d3a866232acf400ab96e3a218f
+      - ORTHRUS_AGENT_ID=384d65f4-19af-4bb6-babc-c86569d2e536
+      - ORTHRUS_AUTH_KEY=ch_orthrus_2ea49d07b122e9813cf6b94b71f69ab680e217605e7eeb858cf62b0bf9fbe24a
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     restart: unless-stopped
