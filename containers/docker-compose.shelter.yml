@@ -2,7 +2,7 @@ services:
 
 
   orthrus:
-    image: wikid82/orthrus:beta
+    image: wikid82/orthrus:dev
     container_name: orthrus
     environment:
       - ORTHRUS_SERVER_URL=ws://100.98.12.109:8787
