@@ -133,37 +133,6 @@ services:
     restart: unless-stopped
 
 
-
-  renamarr:
-    image: ghcr.io/hollanbm/renamarr:latest
-    container_name: renamarr
-    networks:
-      - homelab
-    cpus: "0.25"
-    cpu_shares: 256
-    mem_limit: 512m
-    ulimits:
-      nofile:
-        soft: 65536
-        hard: 524288
-    environment:
-      PGID: ${PGID}
-      PUID: ${PUID}
-      TZ: ${TZ}
-    volumes:
-      - /home/jeremy/Server/Configs/containers/mediaserver/renamearr/config.yml:/config/config.yml:ro
-      - /home/jeremy/Server/Configs/containers/mediaserver/renamearr:/config/
-    depends_on:
-      plex:
-        condition: service_started
-      radarr:
-        condition: service_started
-      sonarr:
-        condition: service_started
-    restart: unless-stopped
-
-
-
   sonarr:
     image: lscr.io/linuxserver/sonarr:develop
     container_name: sonarr
