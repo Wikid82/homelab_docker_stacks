@@ -4,6 +4,8 @@ services:
   orthrus:
     image: wikid82/orthrus:beta
     container_name: orthrus
+    networks:
+      - homelab
     environment:
       - ORTHRUS_SERVER_URL=ws://100.98.12.109:8787
       - ORTHRUS_AGENT_ID=6f446cca-792f-4631-a4b8-8c3406cbc10c
