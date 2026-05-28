@@ -88,8 +88,8 @@ services:
         soft: 65536
         hard: 524288
     restart: unless-stopped
-    ports:
-        - 32400:32400
+#    ports:
+#        - 32400:32400
     environment:
       - HOSTNAME=mediacenter
       - PUID=${PUID}
