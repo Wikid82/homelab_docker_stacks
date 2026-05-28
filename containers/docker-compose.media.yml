@@ -152,8 +152,6 @@ services:
         - /home/jeremy/Server/Configs/containers/mediaserver/renamearr/config.yml:/config/config.yml:ro
         - /home/jeremy/Server/Configs/containers/mediaserver/renamearr:/config/
       depends_on:
-        plex:
-          condition: service_started
         radarr:
           condition: service_started
         sonarr:
