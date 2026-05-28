@@ -75,36 +75,36 @@ services:
 
 
 
-#  plex:
-#    image: plexinc/pms-docker:latest
-#    container_name: plex
-#    network_mode: "host"
-#    cpus: "8"
-#    cpu_shares: 1024
-#    cpuset: "0-7"
-#    mem_limit: 8g
-#    ulimits:
-#      nofile:
-#        soft: 65536
-#        hard: 524288
-#    restart: unless-stopped
-    # ports:
-    #    - 32400:32400
- #   environment:
- #     - HOSTNAME=mediacenter
- #     - PUID=${PUID}
- #     - PGID=${PGID}
- #     - TZ=${TZ}
- #     - VERSION=docker
- #     - PLEX_CLAIM=claim-FPtp55jQXZWSdiBpGuwz
- #   volumes:
- #     - /home/jeremy/Server/Configs/containers/mediaserver/plex/config:/config
- #     - /home/jeremy/Server/Configs/containers/mediaserver/plex/temp:/transcode
- #     - /home/jeremy/Server/Mounts:/media
- #     - /home/jeremy/Server/Music:/music
- #   devices:
- #     - /dev/dri:/dev/dri
- #     - /dev/bus/usb:/dev/bus/usb
+  plex:
+    image: plexinc/pms-docker:latest
+    container_name: plex
+    network_mode: "host"
+    cpus: "8"
+    cpu_shares: 1024
+    cpuset: "0-7"
+    mem_limit: 8g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
+    restart: unless-stopped
+    ports:
+        - 32400:32400
+    environment:
+      - HOSTNAME=mediacenter
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - VERSION=docker
+       - PLEX_CLAIM=claim-FPtp55jQXZWSdiBpGuwz
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/plex/config:/config
+      - /home/jeremy/Server/Configs/containers/mediaserver/plex/temp:/transcode
+      - /home/jeremy/Server/Mounts:/media
+      - /home/jeremy/Server/Music:/music
+    devices:
+      - /dev/dri:/dev/dri
+      - /dev/bus/usb:/dev/bus/usb
 
 
 
