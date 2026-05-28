@@ -68,7 +68,7 @@ services:
       - /home/jeremy/Gimp/Posters:/posters
       - /home/jeremy/Server/Downloads/TubeSync:/TubeSync
       - /home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/images:/kometa_files_images
-    restart: always
+    restart: unless-stopped
     stop_grace_period: 5s
     devices:
       - /dev/dri:/dev/dri
