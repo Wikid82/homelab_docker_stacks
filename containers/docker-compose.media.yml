@@ -79,14 +79,14 @@ services:
     image: plexinc/pms-docker:latest
     container_name: plex
     network_mode: "host"
-    cpus: "8"
-    cpu_shares: 1024
-    cpuset: "0-7"
-    mem_limit: 8g
-    ulimits:
-      nofile:
-        soft: 65536
-        hard: 524288
+#    cpus: "8"
+#    cpu_shares: 1024
+#    cpuset: "0-7"
+#    mem_limit: 8g
+#    ulimits:
+#      nofile:
+#        soft: 65536
+#        hard: 524288
     restart: unless-stopped
 #    ports:
 #        - 32400:32400
@@ -96,7 +96,7 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
       - VERSION=docker
-       - PLEX_CLAIM=claim-FPtp55jQXZWSdiBpGuwz
+      - PLEX_CLAIM=claim-FPtp55jQXZWSdiBpGuwz
     volumes:
       - /home/jeremy/Server/Configs/containers/mediaserver/plex/config:/config
       - /home/jeremy/Server/Configs/containers/mediaserver/plex/temp:/transcode
