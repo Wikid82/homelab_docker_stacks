@@ -2,7 +2,7 @@ services:
 
 
   orthrus:
-    image: wikid82/orthrus:dev
+    image: wikid82/orthrus:beta
     container_name: orthrus
     networks:
       - homelab
