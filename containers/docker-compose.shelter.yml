@@ -2,7 +2,8 @@ services:
 
 
   orthrus:
-    image: wikid82/orthrus:beta
+    image: wikid82/orthrus:dev
+    restart: always
     container_name: orthrus
     networks:
       - homelab
@@ -12,7 +13,6 @@ services:
       - ORTHRUS_AUTH_KEY=ch_orthrus_97ba004c4a740a0fd7882c763748e6baef7fa2ad85a21a56f088c2e139f95f75
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    restart: unless-stopped
 
 
 
