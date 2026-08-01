@@ -109,7 +109,7 @@ services:
 
 
   radarr:
-    image: lscr.io/linuxserver/radarr:develop
+    image: lscr.io/linuxserver/radarr:latest
     container_name: radarr
     networks:
       - homelab
@@ -159,7 +159,7 @@ services:
       restart: unless-stopped
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:develop
+    image: lscr.io/linuxserver/sonarr:latest
     container_name: sonarr
     networks:
       - homelab
