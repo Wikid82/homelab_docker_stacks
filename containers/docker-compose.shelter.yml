@@ -18,24 +18,8 @@ services:
 
   nzbget:
       container_name: nzbget
-      image: nzbgetcom/nzbget:testing
-#      network_mode: "service:gluetun"
-      cpus: "4.0"
-      cpu_shares: 500
-      cpuset: "4-7"
-      mem_limit: 4g
+      image: nzbgetcom/nzbget:latest
       restart: unless-stopped
-      ulimits:
-        nofile:
-          soft: 65536
-          hard: 524288
-      blkio_config:
-        device_read_bps:
-          - path: /dev/sda
-            rate: '50mb'
-        device_write_bps:
-          - path: /dev/sda
-            rate: '50mb'
       ports:
         - 6789:6789
       volumes:

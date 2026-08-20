@@ -33,23 +33,6 @@ services:
     container_name: fileflows
     networks:
       - homelab
-    cpus: "8.0"
-    cpu_shares: 1024
-    # cpuset: "8-11"  # removed: pinning to 4 cores was starving transcoding jobs
-    mem_limit: 8g
-    ulimits:
-      nofile:
-        soft: 65536
-        hard: 524288
-    # blkio_config removed: 50mb/s cap was bottlenecking reads during transcode
-    # re-enable if disk pressure returns:
-    # blkio_config:
-    #   device_read_bps:
-    #     - path: /dev/sda
-    #       rate: '100mb'
-    #   device_write_bps:
-    #     - path: /dev/sda
-    #       rate: '100mb'
     ports:
       - 19200:5000
     environment:
@@ -69,7 +52,6 @@ services:
       - /home/jeremy/Server/Downloads/TubeSync:/TubeSync
       - /home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/images:/kometa_files_images
     restart: unless-stopped
-    stop_grace_period: 5s
     devices:
       - /dev/dri:/dev/dri
 
@@ -79,17 +61,7 @@ services:
     image: plexinc/pms-docker:beta
     container_name: plex
     network_mode: "host"
-#    cpus: "8"
-#    cpu_shares: 1024
-#    cpuset: "0-7"
-#    mem_limit: 8g
-#    ulimits:
-#      nofile:
-#        soft: 65536
-#        hard: 524288
     restart: unless-stopped
-#    ports:
-#        - 32400:32400
     environment:
       - HOSTNAME=mediacenter
       - PUID=${PUID}
@@ -113,19 +85,12 @@ services:
     container_name: radarr
     networks:
       - homelab
-    cpus: "1.0"
-    cpu_shares: 768
-    mem_limit: 1g
     ports:
       - 7878:7878
     environment:
       PGID: ${PGID}
       PUID: ${PUID}
       TZ: ${TZ}
-    ulimits:
-      nofile:
-        soft: 65536
-        hard: 524288
     volumes:
       - /home/jeremy/Server/Configs/containers/mediaserver/radarr:/config
       - /home/jeremy/Server/Downloads/Complete/Movies:/finished/Movies
@@ -137,13 +102,6 @@ services:
       container_name: renamarr
       networks:
         - homelab
-      cpus: "0.25"
-      cpu_shares: 256
-      mem_limit: 512m
-      ulimits:
-        nofile:
-          soft: 65536
-          hard: 524288
       environment:
         PGID: ${PGID}
         PUID: ${PUID}
@@ -163,9 +121,6 @@ services:
     container_name: sonarr
     networks:
       - homelab
-    cpus: "1.0"
-    cpu_shares: 768
-    mem_limit: 1g
     ports:
       - 8989:8989
     environment:
@@ -177,10 +132,6 @@ services:
       - /home/jeremy/Server/Downloads/Complete/Series:/finished/Shows
       - /home/jeremy/Server/Mounts:/media
     restart: unless-stopped
-    ulimits:
-      nofile:
-        soft: 65536
-        hard: 524288
 
 
   tubesync:
@@ -188,13 +139,6 @@ services:
     image: ghcr.io/meeb/tubesync:latest
     networks:
       - homelab
-    cpus: "0.25"
-    cpu_shares: 512
-    mem_limit: 2g
-    ulimits:
-      nofile:
-        soft: 65536
-        hard: 524288
     restart: unless-stopped
     ports:
       - 4848:4848
