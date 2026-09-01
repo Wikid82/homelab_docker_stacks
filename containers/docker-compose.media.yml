@@ -60,20 +60,23 @@ services:
   plex:
     image: plexinc/pms-docker:beta
     container_name: plex
-    network_mode: "host"
+    network_mode: host 
     restart: unless-stopped
+#    ports:
+#      - 32400:32400
     environment:
       - HOSTNAME=mediacenter
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
       - VERSION=docker
-      - PLEX_CLAIM=claim-FPtp55jQXZWSdiBpGuwz
+      - PLEX_CLAIM=claim-aBgCiLt7buiGJQjCXRbr
     volumes:
       - /home/jeremy/Server/Configs/containers/mediaserver/plex/config:/config
       - /home/jeremy/Server/Configs/containers/mediaserver/plex/temp:/transcode
       - /home/jeremy/Server/Mounts:/media
       - /home/jeremy/Server/Music:/music
+      - /home/jeremy/Server/Configs/containers/mediaserver/tunarr/xmltv.xml:/config/tunarr-xmltv.xml:ro
     devices:
       - /dev/dri:/dev/dri
       - /dev/bus/usb:/dev/bus/usb
@@ -153,6 +156,26 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+
+  tunarr:
+    image: chrisbenincasa/tunarr:latest
+    container_name: tunarr
+    network_mode: host 
+    restart: unless-stopped
+#    ports:
+#      - 8000:8000
+    environment:
+      #- LOG_LEVEL=${TUNARR_LOG_LEVEL:-INFO}
+      # Replace this with your timezone to ensure accurate guide
+      # data and scheduling.
+      - TZ=America/New_York
+    volumes:
+      # Choose a path on your host to map to /config/tunarr. This ensures
+      # that restarting the container will not delete your settings or DB.
+      - /home/jeremy/Server/Configs/containers/mediaserver/tunarr:/config/tunarr
+    devices:
+      - /dev/dri:/dev/dri
 
 networks:
   homelab:
