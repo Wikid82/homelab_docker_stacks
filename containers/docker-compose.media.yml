@@ -39,9 +39,9 @@ services:
       PGID: ${PGID}
       PUID: ${PUID}
       TZ: ${TZ}
-      TempPathHost: /home/jeremy/Server/FFTemp
+      TempPathHost: /home/jeremy/Server/Downloads/FFTemp
     volumes:
-      - /home/jeremy/Server/FFTemp:/temp
+      - /home/jeremy/Server/Downloads/FFTemp:/temp
       - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/appdata:/app/Data
       - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/logs:/app/Logs
       - /home/jeremy/Server/Mounts:/media
