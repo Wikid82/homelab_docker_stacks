@@ -28,6 +28,7 @@ services:
         - /home/jeremy/Server/Downloads/Complete/:/finished
         - /home/jeremy/Server/Downloads/Complete/Movies:/finished/Movies
         - /home/jeremy/Server/Downloads/Complete/Series:/finished/Shows
+        - /home/jeremy/Server/Mounts/Media3/nzbget-inter:/intermediate
       environment:
         PUID: ${PUID}
         PGID: ${PGID}
