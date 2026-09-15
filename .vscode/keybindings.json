@@ -1,0 +1,44 @@
+[
+    {
+        "key": "ctrl+alt+p",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Docker Compose Pull",
+        "when": "editorTextFocus || explorerViewletVisible"
+    },
+    {
+        "key": "ctrl+alt+u",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Docker Compose Up",
+        "when": "editorTextFocus || explorerViewletVisible"
+    },
+    {
+        "key": "ctrl+alt+b",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Docker Compose Up & Build",
+        "when": "editorTextFocus || explorerViewletVisible"
+    },
+    {
+        "key": "ctrl+alt+x",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Docker Compose Down",
+        "when": "editorTextFocus || explorerViewletVisible"
+    },
+    {
+        "key": "ctrl+alt+r",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Docker Compose Restart",
+        "when": "editorTextFocus || explorerViewletVisible"
+    },
+    {
+        "key": "ctrl+alt+s",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Docker Compose Start",
+        "when": "editorTextFocus || explorerViewletVisible"
+    },
+    {
+        "key": "ctrl+alt+k",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Docker Compose Stop",
+        "when": "editorTextFocus || explorerViewletVisible"
+    }
+]
