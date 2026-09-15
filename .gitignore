@@ -1,0 +1,16 @@
+# Allowlist-style gitignore — ignore everything except compose files and .env
+
+
+# Allow compose files (any depth)
+!docker-compose*.yml
+!docker-compose*.yaml
+
+# Allow .env files (any depth)
+!.env
+!*.env
+
+# Ignore paths
+containers/mediaserver/**
+containers/monitoring/**
+containers/theshelter/**
+kometateam/**
