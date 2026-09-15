@@ -14,3 +14,9 @@ containers/mediaserver/**
 containers/monitoring/**
 containers/theshelter/**
 kometateam/**
+vps/**
+
+# Ignored File Types
+*.log
+*.sh
+*.md
