@@ -1,0 +1,75 @@
+{
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.hg/store/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true,
+    "**/venv/**": true,
+    "**/.venv/**": true,
+    "**/target/**": true,
+    "**/.mypy_cache/**": true,
+    "**/logs/**": true,
+    "**/temp/**": true
+  },
+
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/.git": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/venv": true,
+    "**/.venv": true,
+    "**/logs": true
+  },
+
+  "files.exclude": {
+    "**/.git": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.pyc": true
+  },
+
+  "terminal.integrated.gpuAcceleration": "off",
+
+  "editor.minimap.enabled": false,
+  "editor.minimap.renderCharacters": false,
+
+  "extensions.autoUpdate": false,
+  "extensions.autoCheckUpdates": false,
+
+  "editor.renderWhitespace": "selection",
+  "editor.renderControlCharacters": false,
+  "editor.renderLineHighlight": "line",
+
+  "git.autorefresh": false,
+  "git.autofetch": false,
+  "git.decorations.enabled": false,
+
+  "telemetry.telemetryLevel": "off",
+
+  "python.analysis.memory.keepLibraryAst": false,
+  "python.languageServer": "Pylance",
+  "python.analysis.indexing": false,
+
+  "terminal.integrated.scrollback": 1000,
+
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.enablePreviewFromQuickOpen": false,
+
+  "workbench.list.smoothScrolling": false,
+  "editor.smoothScrolling": false,
+  "terminal.integrated.smoothScrolling": false,
+
+  "files.autoSave": "onFocusChange",
+
+  "workbench.editor.limit.enabled": true,
+  "workbench.editor.limit.value": 10,
+  "workbench.editor.limit.perEditorGroup": true,
+
+  "docker.commands.build": "${containerCommand} build --rm -f \"${dockerfile}\" -t ${tag} \"${context}\"",
+  "docker.truncateLongRegistryPaths": true,
+  "docker.truncateMaxLength": 20
+}

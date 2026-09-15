@@ -1,0 +1,82 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../terminal_script_vault"
+		},
+		{
+			"path": "kometateam/kometa/config/kometa_files",
+			"name": "kometa_files"
+		},
+		{
+			"path": "../Projects/Hestia"
+		},
+		{
+			"path": "../Projects/Charon"
+		},
+		{
+			"path": "../Projects/GNY"
+		},
+		{
+			"path": "../Projects/WFB"
+		}
+	],
+	"settings": {
+		"python.terminal.activateEnvironment": false,
+		"podmanager.enablePushCommand": true,
+		"containers.commands.build": "${containerCommand} build --pull --rm -f \"${dockerfile}\" -t ${tag} \"${context}\"",
+		"containers.commands.composeDown": [
+			{
+				"label": "Compose Down",
+				"template": "${composeCommand} ${configurationFile} down"
+			}
+		],
+		"yaml.disableSchemaDetection": [
+			"**/.github/workflows/*.yml",
+			"**/.github/workflows/*.yaml",
+			"**/.gitea/workflows/*.yml",
+			"**/.gitea/workflows/*.yaml",
+			"**/.forgejo/workflows/*.yml",
+			"**/.forgejo/workflows/*.yaml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/fx/thebear%282022%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/appletv%2B/maximumpleasureguarenteed%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/appletv%2B/silo%282023%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/appletv%2B/sugar%282024%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/config.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/appletv%2B/lucky%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/hulu/furious%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/mgm/Masters%20of%20the%20Universe%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/disney/lucasfilm/starwars%28collection%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/universal/Disclosure%20Day%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/stan/The%20Killings%20at%20Parrish%20Station%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/max/Stuart%20Fails%20to%20Save%20the%20Universe%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/disney/marvel/marvel_studios/spidermanmcu%28collection%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/appletv%2B/Dark%20Matter%20%282024%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/dc/superman%28collection%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/dc/dceu/Supergirl%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/illumination/minions%28collection%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/appletv%2B/tedlasso%282020%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/prime_video/reacher%282022%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/paramount%2B/Lioness%20%282023%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/netflix/The%20Last%20House%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/a%26e/homicidesquadneworleans%282024%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/abc/highpotential%282024%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/hbo/Lanterns%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/amc/The%20Audacity%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/disney/pixar/toystory%28collection%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/disney/animation/moana%28collection%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/appletv%2B/Mayday%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/peacock/thepaper%282025%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/movies/metadata/warner_bros/The%20End%20of%20Oak%20Street%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/netflix/Stranger%20Things%3A%20Tales%20from%20%2785%20%282026%29.yml",
+			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/libraries/series/metadata/prime_video/Neagley%20%282026%29.yml"
+		]
+	},
+	"extensions": {
+		"recommendations": [
+			"ms-azuretools.vscode-docker"
+		]
+	}
+}
