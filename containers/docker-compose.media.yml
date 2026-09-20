@@ -177,6 +177,35 @@ services:
     devices:
       - /dev/dri:/dev/dri
 
+  crowbarr:
+    image: ghcr.io/amanofvaly/crowbarr:latest
+    container_name: crowbarr
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"            # the user and group that own your media
+    ports:
+      - "8449:8449"
+    volumes:
+      - type: bind
+        source: /home/jeremy/Server/Configs/containers/mediaserver/crowbarr   # existing private app directory
+        target: /config
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/jeremy/Server/Mounts       # existing library directory
+        # Using Sonarr or Radarr? Set this to the path they use, shown in their
+        # Settings under Media Management, Root Folders.
+        target: /media
+        bind:
+          create_host_path: false
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - homelab
+
 networks:
   homelab:
     name: homelab
