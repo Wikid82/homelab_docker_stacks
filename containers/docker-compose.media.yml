@@ -196,6 +196,10 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    blkio_config:
+      device_read_bps:
+        - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9
+          rate: "80mb"
     networks:
       - homelab
 
