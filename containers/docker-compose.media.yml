@@ -2,6 +2,8 @@ services:
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
+    mem_limit: 1g
+    cpus: "0.5"
     networks:
       - homelab
     restart: unless-stopped
@@ -24,6 +26,8 @@ services:
   fileflows:
     image: revenz/fileflows:latest
     container_name: fileflows
+    mem_limit: 2g
+    cpus: "1.0"
     networks:
       - homelab
     ports:
@@ -173,6 +177,8 @@ services:
   crowbarr:
     image: ghcr.io/amanofvaly/crowbarr:latest
     container_name: crowbarr
+    mem_limit: 2g
+    cpus: "1.0"
     restart: unless-stopped
     init: true
     user: "1000:1000"            # the user and group that own your media

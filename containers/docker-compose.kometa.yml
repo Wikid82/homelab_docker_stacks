@@ -19,6 +19,8 @@ services:
   kometa:
     image: kometateam/kometa:nightly
     container_name: kometa
+    mem_limit: 1g
+    cpus: "0.5"
     environment:
       KOMETA_NO_MISSING: true
       KOMETA_RUN: false
