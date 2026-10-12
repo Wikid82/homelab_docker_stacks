@@ -173,6 +173,9 @@ services:
       - /home/jeremy/Server/Configs/containers/mediaserver/tunarr:/config/tunarr
     devices:
       - /dev/dri:/dev/dri
+    depends_on:
+      plex:
+        condition: service_started
 
   crowbarr:
     image: ghcr.io/amanofvaly/crowbarr:latest
