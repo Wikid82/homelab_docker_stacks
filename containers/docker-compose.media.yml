@@ -117,7 +117,7 @@ services:
       restart: unless-stopped
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: linuxserver/sonarr:5.0.0-develop
     container_name: sonarr
     networks:
       - homelab
