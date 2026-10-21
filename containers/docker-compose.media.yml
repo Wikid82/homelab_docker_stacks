@@ -97,24 +97,24 @@ services:
       - /home/jeremy/Server/Mounts:/media
     restart: unless-stopped
 
-  renamarr:
-      image: ghcr.io/hollanbm/renamarr:latest
-      container_name: renamarr
-      networks:
-        - homelab
-      environment:
-        PGID: ${PGID}
-        PUID: ${PUID}
-        TZ: ${TZ}
-      volumes:
-        - /home/jeremy/Server/Configs/containers/mediaserver/renamearr/config.yml:/config/config.yml:ro
-        - /home/jeremy/Server/Configs/containers/mediaserver/renamearr:/config/
-      depends_on:
-        radarr:
-          condition: service_started
-        sonarr:
-          condition: service_started
-      restart: unless-stopped
+#  renamarr:
+#      image: ghcr.io/hollanbm/renamarr:latest
+#      container_name: renamarr
+#      networks:
+#        - homelab
+#      environment:
+#        PGID: ${PGID}
+#       PUID: ${PUID}
+#        TZ: ${TZ}
+#      volumes:
+#        - /home/jeremy/Server/Configs/containers/mediaserver/renamearr/config.yml:/config/config.yml:ro
+#       - /home/jeremy/Server/Configs/containers/mediaserver/renamearr:/config/
+#      depends_on:
+#        radarr:
+#          condition: service_started
+#        sonarr:
+#          condition: service_started
+#     restart: unless-stopped
 
   sonarr:
     image: linuxserver/sonarr:5.0.0-develop
