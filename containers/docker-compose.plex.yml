@@ -1,0 +1,25 @@
+services:
+
+  plex:
+    image: plexinc/pms-docker:latest
+    container_name: plex
+    network_mode: host 
+    restart: unless-stopped
+#    ports:
+#      - 32400:32400
+    environment:
+      - HOSTNAME=mediacenter
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - VERSION=docker
+      - PLEX_CLAIM=claim-aBgCiLt7buiGJQjCXRbr
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/plex/config:/config
+      - /home/jeremy/Server/Configs/containers/mediaserver/plex/temp:/transcode
+      - /home/jeremy/Server/Mounts:/media
+      - /home/jeremy/Server/Music:/music
+      - /home/jeremy/Server/Configs/containers/mediaserver/tunarr/xmltv.xml:/config/tunarr-xmltv.xml:ro
+    devices:
+      - /dev/dri:/dev/dri
+      - /dev/bus/usb:/dev/bus/usb

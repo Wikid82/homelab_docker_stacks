@@ -1,21 +1,4 @@
 services:
-
-
-  orthrus:
-    image: wikid82/orthrus:dev
-    restart: always
-    container_name: orthrus
-    networks:
-      - homelab
-    environment:
-      - ORTHRUS_SERVER_URL=ws://100.98.12.109:8787
-      - ORTHRUS_AGENT_ID=6f446cca-792f-4631-a4b8-8c3406cbc10c
-      - ORTHRUS_AUTH_KEY=ch_orthrus_97ba004c4a740a0fd7882c763748e6baef7fa2ad85a21a56f088c2e139f95f75
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-
-
-
   nzbget:
       container_name: nzbget
       image: nzbgetcom/nzbget:latest
@@ -29,7 +12,7 @@ services:
         - /home/jeremy/Server/Downloads/Complete/:/finished
         - /home/jeremy/Server/Downloads/Complete/Movies:/finished/Movies
         - /home/jeremy/Server/Downloads/Complete/Series:/finished/Shows
-        - /home/jeremy/Server/Mounts/Media3/nzbget-inter:/intermediate
+        - /home/jeremy/Server/Downloads/intermediate:/intermediate
       environment:
         PUID: ${PUID}
         PGID: ${PGID}
