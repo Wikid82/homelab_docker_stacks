@@ -51,6 +51,23 @@ services:
     restart: unless-stopped
     devices:
       - /dev/dri:/dev/dri
+    depends_on:
+      fileflows-forge:
+        condition: service_started
+  fileflows-forge:
+    image: revenz/fileflows-forge
+    container_name: fileflows-forge
+    restart: unless-stopped
+    mem_limit: 2g
+    cpus: "1.0"
+    ports:
+      - 19201:19201
+    environment:
+      TZ: ${TZ}
+    networks:
+      - homelab
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/forge:/app/data
 
 
 
