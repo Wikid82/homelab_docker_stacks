@@ -1,26 +1,32 @@
 {
 	"folders": [
 		{
-			"path": "."
-		},
-		{
-			"path": "../terminal_script_vault"
-		},
-		{
-			"path": "kometateam/kometa/config/kometa_files",
-			"name": "kometa_files"
-		},
-		{
-			"path": "../Projects/Hestia"
-		},
-		{
+			"name": "Charon",
 			"path": "../Projects/Charon"
 		},
 		{
-			"path": "../Projects/GNY"
+			"name": "Hermes",
+			"path": "../Projects/Hermes"
 		},
 		{
+			"name": "Hestia",
+			"path": "../Projects/Hestia"
+		},
+		{
+			"name": "WFB",
 			"path": "../Projects/WFB"
+		},
+		{
+			"name": "Configs",
+			"path": "."
+		},
+		{
+			"name": "kometa_files",
+			"path": "kometateam/kometa/config/kometa_files"
+		},
+		{
+			"name": "terminal_script_vault",
+			"path": "../terminal_script_vault"
 		}
 	],
 	"settings": {
@@ -40,7 +46,6 @@
 			"**/.gitea/workflows/*.yaml",
 			"**/.forgejo/workflows/*.yml",
 			"**/.forgejo/workflows/*.yaml",
-			"file:///home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/**
 		]
 	},
 	"extensions": {
