@@ -20,3 +20,4 @@ vps/**
 *.log
 *.sh
 *.md
+containers/.env
