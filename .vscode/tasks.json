@@ -60,7 +60,7 @@
         {
             "label": "Docker Compose Up",
             "type": "shell",
-            "command": "./docker-compose-all.sh up -d",
+            "command": "./docker-compose-all.sh up -d --remove-orphans",
             "options": {
                 "cwd": "/home/jeremy/Server/Configs/containers"
             },
