@@ -1,7 +1,7 @@
 services:
   nzbget:
       container_name: nzbget
-      image: nzbgetcom/nzbget:latest
+      image: nzbgetcom/nzbget:testing
       restart: unless-stopped
       ports:
         - 6789:6789
