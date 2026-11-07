@@ -2,16 +2,19 @@ services:
   orthrus:
     image: wikid82/orthrus:dev
     restart: always
-    container_name: orthrus
-    networks:
-      - homelab
+    container_name: orthrus-dev
     environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
       - ORTHRUS_SERVER_URL=${ORTHRUS_SERVER_URL}
       - ORTHRUS_AGENT_ID=${ORTHRUS_AGENT_ID}
       - ORTHRUS_AUTH_KEY=${ORTHRUS_AUTH_KEY}
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-
+      - ${DOCKER_SOCK}:/var/run/docker.sock:ro
+    networks:
+      - homelab
+      
 networks:
   homelab:
     name: homelab
