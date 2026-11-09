@@ -23,7 +23,7 @@ services:
         condition: service_started
 
   radarr:
-    image: lscr.io/linuxserver/radarr:7.0.0-develop
+    image: lscr.io/linuxserver/radarr:develop
     container_name: radarr
     networks:
       - homelab
@@ -59,7 +59,7 @@ services:
 #     restart: unless-stopped
 
   sonarr:
-    image: linuxserver/sonarr:5.0.0-develop
+    image: linuxserver/sonarr:develop
     container_name: sonarr
     networks:
       - homelab
