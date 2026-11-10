@@ -1,0 +1,44 @@
+services:
+  hestia:
+    image: wikid82/hestia:development
+    container_name: hestia-dev
+    restart: unless-stopped
+    networks:
+      - homelab
+    ports:
+      - "3300:8080"
+    volumes:
+      - /home/jeremy/Server/Configs/containers/theshelter/hestia:/data
+    environment:
+      AUTH_SECRET: ${AUTH_SECRET}
+      # Chore due-dates and "due today" are computed from the container's
+      # local clock (Go's time.Local, backed by the tzdata package in the
+      # image) — without this, everything runs on UTC regardless of where
+      # the household actually is, and chores flip to the next day at UTC
+      # midnight instead of local midnight.
+      TZ: ${TZ}
+      # Outbound email is optional — see docs/environment.md. Left unset,
+      # these all resolve to empty strings and the server runs with
+      # email-dependent features (e.g. invites) unavailable.
+      BASE_URL: ${BASE_URL}
+      SMTP_SERVER: ${SMTP_SERVER}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: ${SMTP_FROM}
+      SMTP_USE_TLS: ${SMTP_USE_TLS}
+      # Closed by default — see docs/environment.md. Only the very first
+      # signup on a fresh instance is ever allowed regardless of this
+      # setting.
+      ALLOW_PUBLIC_SIGNUP: ${ALLOW_PUBLIC_SIGNUP}
+      # Off by default so this setup works over plain HTTP out of the
+      # box — see docs/environment.md. Only set true if you've put a
+      # TLS-terminating reverse proxy in front of this instance;
+      # otherwise auth cookies get silently dropped by the browser and
+      # login won't persist (issue #79).
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+
+
+networks:
+  homelab:
+    external: true
