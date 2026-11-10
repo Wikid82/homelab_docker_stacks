@@ -1,9 +1,9 @@
 services:
   bazarr:
-    image: lscr.io/linuxserver/bazarr:latest
+    image: lscr.io/linuxserver/bazarr:development
     container_name: bazarr
-    mem_limit: 1g
-    cpus: "0.5"
+#    mem_limit: 1g
+#    cpus: "0.5"
     networks:
       - homelab
     restart: unless-stopped
