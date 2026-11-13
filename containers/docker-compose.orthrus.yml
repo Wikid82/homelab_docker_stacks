@@ -3,17 +3,26 @@ services:
     image: wikid82/orthrus:dev
     restart: always
     container_name: orthrus-dev
+    profiles: ["orthrus"]
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
       - ORTHRUS_SERVER_URL=${ORTHRUS_SERVER_URL}
       - ORTHRUS_AGENT_ID=${ORTHRUS_AGENT_ID}
-      - ORTHRUS_AUTH_KEY=${ORTHRUS_AUTH_KEY}
+      # The agent reads its key from the orthrus_auth_key file (a Compose secret, below) before it drops privileges.
+      # Save the key next to this file first: printf '%s' '<your-key>' > orthrus_auth_key && chmod 600 orthrus_auth_key
+      - ORTHRUS_AUTH_KEY_FILE=/run/secrets/orthrus_auth_key
+    secrets:
+      - orthrus_auth_key
     volumes:
       - ${DOCKER_SOCK}:/var/run/docker.sock:ro
     networks:
       - homelab
+
+secrets:
+  orthrus_auth_key:
+    file: ./orthrus_auth_key
       
 networks:
   homelab:
