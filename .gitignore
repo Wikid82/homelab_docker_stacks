@@ -21,3 +21,4 @@ vps/**
 *.sh
 *.md
 containers/.env
+containers/orthrus_auth_key
