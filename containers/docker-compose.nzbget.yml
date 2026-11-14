@@ -2,6 +2,8 @@ services:
   nzbget:
       container_name: nzbget
       image: nzbgetcom/nzbget:testing
+      networks:
+        - homelab
       restart: unless-stopped
       ports:
         - 6789:6789

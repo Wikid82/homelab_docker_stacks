@@ -3,7 +3,7 @@ services:
     image: wikid82/orthrus:dev
     restart: always
     container_name: orthrus-dev
-    profiles: ["orthrus"]
+#    profiles: ["orthrus"]
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
