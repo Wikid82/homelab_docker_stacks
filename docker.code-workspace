@@ -5,12 +5,12 @@
 			"path": "../Projects/Charon"
 		},
 		{
-			"name": "Hermes",
-			"path": "../Projects/Hermes"
-		},
-		{
 			"name": "WFB",
 			"path": "../Projects/WFB"
+		},
+		{
+			"name": "Hermes",
+			"path": "../Projects/Hermes"
 		},
 		{
 			"name": "Configs",
