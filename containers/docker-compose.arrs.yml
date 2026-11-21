@@ -113,6 +113,7 @@ services:
       # Choose a path on your host to map to /config/tunarr. This ensures
       # that restarting the container will not delete your settings or DB.
       - /home/jeremy/Server/Configs/containers/mediaserver/tunarr:/config/tunarr
+      - /home/jeremy/Server/Mounts:/media
     devices:
       - /dev/dri:/dev/dri
 
