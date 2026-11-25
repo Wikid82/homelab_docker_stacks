@@ -12,16 +12,14 @@ services:
       PGID: ${PGID}
       PUID: ${PUID}
       TZ: ${TZ}
-      TempPathHost: /home/jeremy/Server/Downloads/FFTemp
+      TempPathHost: /home/jeremy/Server/FFTemp
     volumes:
       - /home/jeremy/Server/Downloads/FFTemp:/temp
       - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/appdata:/app/Data
       - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/logs:/app/Logs
       - /home/jeremy/Server/Mounts:/media
-      - /home/jeremy/Server/Music:/music
       - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/config:/config
       - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/common:/app/common
-      - /home/jeremy/Gimp/Posters:/posters
       - /home/jeremy/Server/Downloads/TubeSync:/TubeSync
       - /home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files/images:/kometa_files_images
     restart: unless-stopped
