@@ -29,15 +29,15 @@ services:
       weight: 100            # default is 500; lower means lower priority
       device_write_bps:
         - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda)
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5001b444a65389ae   # Downloads/FFTemp SSD (sdb)
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x50014ee2bcd948f2   # Media1 (sdc)
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5000c500d431ee38   # Media3 (sdd)
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde)
-          rate: "30mb"
+          rate: "15mb"
 #    depends_on:
 #      fileflows-forge:
 #        condition: service_started
@@ -60,15 +60,15 @@ services:
 #      weight: 100            # default is 500; lower means lower priority
 #      device_write_bps:
 #        - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda)
-#          rate: "30mb"
+#          rate: "15mb"
 #        - path: /dev/disk/by-id/wwn-0x5001b444a65389ae   # Downloads/FFTemp SSD (sdb)
-#          rate: "30mb"
+#          rate: "15mb"
 #        - path: /dev/disk/by-id/wwn-0x50014ee2bcd948f2   # Media1 (sdc)
-#          rate: "30mb"
+#          rate: "15mb"
 #        - path: /dev/disk/by-id/wwn-0x5000c500d431ee38   # Media3 (sdd)
-#          rate: "30mb"
+#          rate: "15mb"
 #        - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde)
-#          rate: "30mb"
+#          rate: "15mb"
 #    volumes:
 #      - /home/jeremy/Server/Configs/containers/mediaserver/fileflows/forge:/app/data
 
