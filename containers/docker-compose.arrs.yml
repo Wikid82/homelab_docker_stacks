@@ -117,6 +117,20 @@ services:
     devices:
       - /dev/dri:/dev/dri
 
+  audarr:
+    image: ghcr.io/apristel/audarr:latest
+    container_name: audarr
+    environment:
+      - PUID=${PUID}                 # the owner of your music library
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - /home/jeremy/Server/Configs/containers/mediaserver/audarr:/config
+      - /home/jeremy/Server/Downloads/Complete/Music:/data/downloads   # the SAME path your download client uses
+      - /home/jeremy/Server/Mounts:/media
+    ports:
+      - "8690:8690"
+    restart: unless-stopped
 
 #  crowbarr:
 #    image: ghcr.io/amanofvaly/crowbarr:latest
