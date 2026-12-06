@@ -1,7 +1,7 @@
 services:
   orthrus:
     image: wikid82/orthrus:dev
-    restart: always
+    restart: unless-stopped
     container_name: orthrus-dev
 #    profiles: ["orthrus"]
     environment:
