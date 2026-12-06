@@ -19,6 +19,13 @@ services:
       - ${DOCKER_SOCK}:/var/run/docker.sock:ro
     networks:
       - homelab
+    healthcheck:
+      # Exec form: the image is scratch (no shell). Runs the agent binary in liveness-check mode.
+      test: ["CMD", "/orthrus-agent", "-healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
 
 secrets:
   orthrus_auth_key:
