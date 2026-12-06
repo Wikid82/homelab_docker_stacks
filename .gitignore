@@ -19,6 +19,5 @@ vps/**
 # Ignored File Types
 *.log
 *.sh
-*.md
 containers/.env
 containers/orthrus_auth_key
