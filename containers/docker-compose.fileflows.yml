@@ -4,6 +4,12 @@ services:
     container_name: fileflows
     mem_limit: 2g
     cpus: "1.0"
+    cpu_shares: 128          # lowest CPU priority when Plex/desktop/others want CPU
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - homelab
     ports:
@@ -26,18 +32,27 @@ services:
     devices:
       - /dev/dri:/dev/dri
     blkio_config:
-      weight: 100            # default is 500; lower means lower priority
+      weight: 50             # default is 500; requires BFQ scheduler on cgroup v2
+      device_read_bps:
+        - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda) - protect OS reads while FFTemp is on sda
+          rate: "30mb"
+        - path: /dev/disk/by-id/wwn-0x50014ee2bcd948f2   # Media1 (sdc, USB TDAS)
+          rate: "45mb"
+        - path: /dev/disk/by-id/wwn-0x5000c500d431ee38   # Media3 (sdd, USB TDAS)
+          rate: "45mb"
+        - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde, USB TDAS)
+          rate: "45mb"
       device_write_bps:
-        - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda)
+        - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda, BX500) - keep gentle until FFTemp moves off sda
+          rate: "15mb"
+        - path: /dev/disk/by-id/wwn-0x5001b444a65389ae   # Downloads SSD (sdb)
           rate: "20mb"
-        - path: /dev/disk/by-id/wwn-0x5001b444a65389ae   # Downloads/FFTemp SSD (sdb)
-          rate: "20mb"
-#        - path: /dev/disk/by-id/wwn-0x50014ee2bcd948f2   # Media1 (sdc)
-#          rate: "15mb"
-#        - path: /dev/disk/by-id/wwn-0x5000c500d431ee38   # Media3 (sdd)
-#          rate: "15mb"
-#        - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde)
-#          rate: "15mb"
+        - path: /dev/disk/by-id/wwn-0x50014ee2bcd948f2   # Media1 (sdc, USB TDAS)
+          rate: "40mb"
+        - path: /dev/disk/by-id/wwn-0x5000c500d431ee38   # Media3 (sdd, USB TDAS)
+          rate: "40mb"
+        - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde, USB TDAS)
+          rate: "40mb"
 #    depends_on:
 #      fileflows-forge:
 #        condition: service_started
