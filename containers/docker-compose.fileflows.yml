@@ -43,16 +43,14 @@ services:
         - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde, USB TDAS)
           rate: "45mb"
       device_write_bps:
-        - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda, BX500) - keep gentle until FFTemp moves off sda
-          rate: "15mb"
-        - path: /dev/disk/by-id/wwn-0x5001b444a65389ae   # Downloads SSD (sdb)
-          rate: "20mb"
+        - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda) - protect OS reads while FFTemp is on sda
+          rate: "30mb"
         - path: /dev/disk/by-id/wwn-0x50014ee2bcd948f2   # Media1 (sdc, USB TDAS)
-          rate: "40mb"
+          rate: "45mb"
         - path: /dev/disk/by-id/wwn-0x5000c500d431ee38   # Media3 (sdd, USB TDAS)
-          rate: "40mb"
+          rate: "45mb"
         - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde, USB TDAS)
-          rate: "40mb"
+          rate: "45mb"
 #    depends_on:
 #      fileflows-forge:
 #        condition: service_started
