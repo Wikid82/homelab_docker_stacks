@@ -23,3 +23,34 @@ services:
     devices:
       - /dev/dri:/dev/dri
       - /dev/bus/usb:/dev/bus/usb
+
+  plex-sync:
+    image: ghcr.io/theintrodb/plex-sync:latest
+    container_name: tidb-plex-sync
+    # Plex runs with network_mode: host, so share the host network to reach it.
+    network_mode: host
+    user: "${PUID}:${PGID}"
+    command: ["schedule", "--yes"]
+    restart: unless-stopped
+    # Only run alongside Plex; restart this container whenever Plex restarts.
+    depends_on:
+      plex:
+        condition: service_started
+        restart: true
+    environment:
+      TZ: ${TZ}
+      PLEX_URL: http://127.0.0.1:32400
+      PLEX_TOKEN: ${PLEX_TOKEN}
+      PLEX_DB: "/plex/Plug-in Support/Databases/com.plexapp.plugins.library.db"
+      PLEX_SYNC_DEVICE_NAME: "plex-sync (mediacenter)"
+      # Plex stays up, so allow writes while it runs (refused if anything is streaming).
+      PLEX_SYNC_ALLOW_LIVE: "true"
+      # Daily at 07:30 local time. Keep clear of Plex's maintenance window.
+      PLEX_SYNC_SCHEDULE: "30 7 * * *"
+      # Optional: raises the daily allowance from 5000 to 100000 requests.
+      TIDB_API_KEY: ${TIDB_API_KEY:-}
+    volumes:
+      # Must be writable: SQLite creates its -wal/-shm journal next to the database.
+      - "/home/jeremy/Server/Configs/containers/mediaserver/plex/config/Library/Application Support/Plex Media Server:/plex"
+      # Ledger, DB backups, undo journals, device identity. Must persist.
+      - /home/jeremy/Server/Configs/containers/mediaserver/plex-sync/state:/state
