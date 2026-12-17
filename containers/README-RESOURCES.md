@@ -23,7 +23,7 @@ I've optimized your Docker containers to give more resources back to your deskto
 
 ```bash
 # Apply all optimizations immediately
-/home/jeremy/Server/Configs/containers/quick-optimize.sh
+/home/jeremy/Server/Docker/containers/quick-optimize.sh
 ```
 
 This will:
@@ -47,7 +47,7 @@ ps aux --sort=-%cpu | head -15
 
 ### Interactive Tool:
 ```bash
-/home/jeremy/Server/Configs/containers/resource-manager.sh
+/home/jeremy/Server/Docker/containers/resource-manager.sh
 ```
 
 Options:
@@ -64,7 +64,7 @@ Copy these settings to your VS Code:
 
 ```bash
 # Show the settings
-cat /home/jeremy/Server/Configs/vscode-performance-settings.json
+cat /home/jeremy/Server/Docker/vscode-performance-settings.json
 ```
 
 Then:
@@ -143,7 +143,7 @@ Add these lines:
 ### Weekly Check:
 ```bash
 # Monday morning routine
-/home/jeremy/Server/Configs/containers/resource-manager.sh
+/home/jeremy/Server/Docker/containers/resource-manager.sh
 # Select option 7 (full optimization)
 ```
 
@@ -151,7 +151,7 @@ Add these lines:
 
 ### If a container won't start after changes:
 ```bash
-cd /home/jeremy/Server/Configs/containers
+cd /home/jeremy/Server/Docker/containers
 docker compose -f docker-compose.media.yml logs <container_name>
 ```
 
@@ -171,7 +171,7 @@ docker compose -f docker-compose.media.yml up -d <container_name>
 ### If containers need more resources:
 ```bash
 # Edit the compose file
-nano /home/jeremy/Server/Configs/containers/docker-compose.media.yml
+nano /home/jeremy/Server/Docker/containers/docker-compose.media.yml
 
 # Find the service and increase mem_limit or cpus
 # Then restart:
@@ -182,7 +182,7 @@ docker compose -f docker-compose.media.yml up -d <service_name>
 
 Full optimization guide:
 ```bash
-less /home/jeremy/Server/Configs/containers/resource-optimization.md
+less /home/jeremy/Server/Docker/containers/resource-optimization.md
 ```
 
 Key topics covered:
@@ -208,5 +208,5 @@ Key topics covered:
 
 **Need help?** Run the interactive tool:
 ```bash
-/home/jeremy/Server/Configs/containers/resource-manager.sh
+/home/jeremy/Server/Docker/containers/resource-manager.sh
 ```

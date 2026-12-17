@@ -9,7 +9,7 @@ services:
         - 6789:6789
         - 6791:6791
       volumes:
-        - /home/jeremy/Server/Configs/containers/mediaserver/nzbget:/config
+        - /home/jeremy/Server/Docker/containers/mediaserver/nzbget:/config
         - /home/jeremy/Server/Downloads:/downloads
         - /home/jeremy/Server/Downloads/Complete/:/finished
         - /home/jeremy/Server/Downloads/Complete/Movies:/finished/Movies

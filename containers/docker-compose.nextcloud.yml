@@ -71,7 +71,7 @@ volumes: # If you want to store the data on a different drive, see https://githu
     driver_opts:
       type: none
       o: bind
-      device: /home/jeremy/Server/Configs/containers/theshelter/nextcloud
+      device: /home/jeremy/Server/Docker/containers/theshelter/nextcloud
   # caddy_certs:
   # caddy_config:
   # caddy_data:

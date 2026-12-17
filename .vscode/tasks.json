@@ -6,7 +6,7 @@
             "type": "shell",
             "command": "python3 .vscode/validate_metadata.py",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files"
+                "cwd": "/home/jeremy/Server/Docker/kometateam/kometa/config/kometa_files"
             },
             "group": "test",
             "presentation": {
@@ -18,7 +18,7 @@
                 "owner": "kometa",
                 "fileLocation": [
                     "relative",
-                    "/home/jeremy/Server/Configs/kometateam/kometa/config/kometa_files"
+                    "/home/jeremy/Server/Docker/kometateam/kometa/config/kometa_files"
                 ],
                 "pattern": {
                     "regexp": "^(.+\\.yml):(\\d+): (.+)$",
@@ -34,7 +34,7 @@
             "type": "shell",
             "command": "./update-ghcr-pat.sh",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/.vscode"
+                "cwd": "/home/jeremy/Server/Docker/.vscode"
             },
             "group": "none",
             "presentation": {
@@ -51,7 +51,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh pull",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "build",
             "problemMatcher": [],
@@ -62,7 +62,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh up -d --remove-orphans",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "build",
             "problemMatcher": [],
@@ -73,7 +73,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh up -d --build",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "build",
             "problemMatcher": [],
@@ -84,7 +84,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh down",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "build",
             "problemMatcher": [],
@@ -95,7 +95,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh restart",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "build",
             "problemMatcher": [],
@@ -106,7 +106,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh start",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "build",
             "problemMatcher": [],
@@ -117,7 +117,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh stop",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "build",
             "problemMatcher": [],
@@ -127,9 +127,9 @@
         {
             "label": "Docker Compose Pull (researcharr_dev)",
             "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Configs/researcharr_dev/docker-compose.gluetun.yml pull",
+            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml pull",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/researcharr_dev"
+                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
             },
             "group": "build",
             "problemMatcher": [],
@@ -138,9 +138,9 @@
         {
             "label": "Docker Compose Up (researcharr_dev)",
             "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Configs/researcharr_dev/docker-compose.gluetun.yml up -d",
+            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml up -d",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/researcharr_dev"
+                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
             },
             "group": "build",
             "problemMatcher": [],
@@ -149,9 +149,9 @@
         {
             "label": "Docker Compose Up & Build (researcharr_dev)",
             "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Configs/researcharr_dev/docker-compose.gluetun.yml up -d --build",
+            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml up -d --build",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/researcharr_dev"
+                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
             },
             "group": "build",
             "problemMatcher": [],
@@ -160,9 +160,9 @@
         {
             "label": "Docker Compose Down (researcharr_dev)",
             "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Configs/researcharr_dev/docker-compose.gluetun.yml down",
+            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml down",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/researcharr_dev"
+                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
             },
             "group": "build",
             "problemMatcher": [],
@@ -171,9 +171,9 @@
         {
             "label": "Docker Compose Restart (researcharr_dev)",
             "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Configs/researcharr_dev/docker-compose.gluetun.yml restart",
+            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml restart",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/researcharr_dev"
+                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
             },
             "group": "build",
             "problemMatcher": [],
@@ -182,9 +182,9 @@
         {
             "label": "Docker Compose Start (researcharr_dev)",
             "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Configs/researcharr_dev/docker-compose.gluetun.yml start",
+            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml start",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/researcharr_dev"
+                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
             },
             "group": "build",
             "problemMatcher": [],
@@ -193,9 +193,9 @@
         {
             "label": "Docker Compose Stop (researcharr_dev)",
             "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Configs/researcharr_dev/docker-compose.gluetun.yml stop",
+            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml stop",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/researcharr_dev"
+                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
             },
             "group": "build",
             "problemMatcher": [],
@@ -278,7 +278,7 @@
             "type": "shell",
             "command": "./quick-optimize.sh",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "none",
             "problemMatcher": [],
@@ -289,7 +289,7 @@
             "type": "shell",
             "command": "./resource-manager.sh show",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "none",
             "problemMatcher": [],
@@ -300,7 +300,7 @@
             "type": "shell",
             "command": "./resource-manager.sh hogs",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "none",
             "problemMatcher": [],
@@ -311,7 +311,7 @@
             "type": "shell",
             "command": "./resource-manager.sh kill-runaways",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "none",
             "problemMatcher": [],
@@ -322,7 +322,7 @@
             "type": "shell",
             "command": "./resource-manager.sh clean",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "none",
             "problemMatcher": [],
@@ -333,7 +333,7 @@
             "type": "shell",
             "command": "./resource-manager.sh restart",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "none",
             "problemMatcher": [],
@@ -344,7 +344,7 @@
             "type": "shell",
             "command": "./resource-manager.sh",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "none",
             "problemMatcher": [],
@@ -355,7 +355,7 @@
             "type": "shell",
             "command": "./resource-manager.sh full",
             "options": {
-                "cwd": "/home/jeremy/Server/Configs/containers"
+                "cwd": "/home/jeremy/Server/Docker/containers"
             },
             "group": "none",
             "problemMatcher": [],

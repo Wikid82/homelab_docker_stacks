@@ -8,8 +8,8 @@ services:
       PUID: ${PUID}
       TZ: ${TZ}
     volumes:
-      - /home/jeremy/Server/Configs/kometateam/pleximagemaid:/config:rw
-      - "/home/jeremy/Server/Configs/containers/mediaserver/plex/config/Library/Application Support/Plex Media Server:/plex"
+      - /home/jeremy/Server/Docker/kometateam/pleximagemaid:/config:rw
+      - "/home/jeremy/Server/Docker/containers/mediaserver/plex/config/Library/Application Support/Plex Media Server:/plex"
     restart: unless-stopped
     networks:
       - homelab
@@ -17,7 +17,7 @@ services:
 
 
   kometa:
-    image: kometateam/kometa:latest
+    image: kometateam/kometa:nightly
     container_name: kometa
     mem_limit: 1g
     cpus: "0.5"
@@ -30,7 +30,7 @@ services:
       PUID: ${PUID}
       TZ: ${TZ}
     volumes:
-      - /home/jeremy/Server/Configs/kometateam/kometa/config:/config
+      - /home/jeremy/Server/Docker/kometateam/kometa/config:/config
     restart: unless-stopped
     networks:
       - homelab
