@@ -1,6 +1,6 @@
 services:
   orthrus:
-    image: wikid82/orthrus:dev
+    image: styxworks/orthrus:dev
     restart: unless-stopped
     container_name: orthrus-dev
 #    profiles: ["orthrus"]
