@@ -1,7 +1,7 @@
 services:
 
   plex:
-    image: plexinc/pms-docker:beta
+    image: plexinc/pms-docker:plexpass@sha256:1d1106040f427d3f96d54cd09434bc67f00fa193e74f317f992482ba19ae8ee9
     container_name: plex
     network_mode: host 
     restart: unless-stopped
