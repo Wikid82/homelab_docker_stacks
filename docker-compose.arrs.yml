@@ -14,7 +14,7 @@ services:
       PUID: ${PUID}
       TZ: ${TZ}
     volumes:
-      - /home/jeremy/Server/Docker/containers/mediaserver/bazarr:/config
+      - /home/jeremy/Server/Docker/bazarr:/config
       - /home/jeremy/Server/Mounts:/media
     blkio_config:
         weight: 50             # default is 500; requires BFQ scheduler on cgroup v2
@@ -54,7 +54,7 @@ services:
       PUID: ${PUID}
       TZ: ${TZ}
     volumes:
-      - /home/jeremy/Server/Docker/containers/mediaserver/radarr:/config
+      - /home/jeremy/Server/Docker/radarr:/config
       - /home/jeremy/Server/Downloads/Complete/Movies:/finished/Movies
       - /home/jeremy/Server/Mounts:/media
     restart: unless-stopped
@@ -94,8 +94,8 @@ services:
 #       PUID: ${PUID}
 #        TZ: ${TZ}
 #      volumes:
-#        - /home/jeremy/Server/Docker/containers/mediaserver/renamearr/config.yml:/config/config.yml:ro
-#       - /home/jeremy/Server/Docker/containers/mediaserver/renamearr:/config/
+#        - /home/jeremy/Server/Docker/renamearr/config.yml:/config/config.yml:ro
+#       - /home/jeremy/Server/Docker/renamearr:/config/
 #      depends_on:
 #        radarr:
 #          condition: service_started
@@ -115,7 +115,7 @@ services:
       PUID: ${PUID}
       TZ: ${TZ}
     volumes:
-      - /home/jeremy/Server/Docker/containers/mediaserver/sonarr:/config
+      - /home/jeremy/Server/Docker/sonarr:/config
       - /home/jeremy/Server/Downloads/Complete/Series:/finished/Shows
       - /home/jeremy/Server/Mounts:/media
     restart: unless-stopped
@@ -155,7 +155,7 @@ services:
     ports:
       - 4848:4848
     volumes:
-      - /home/jeremy/Server/Docker/containers/mediaserver/tubesync:/config
+      - /home/jeremy/Server/Docker/tubesync:/config
     environment:
       PUID: ${PUID}
       PGID: ${PGID}
@@ -207,7 +207,7 @@ services:
     volumes:
       # Choose a path on your host to map to /config/tunarr. This ensures
       # that restarting the container will not delete your settings or DB.
-      - /home/jeremy/Server/Docker/containers/mediaserver/tunarr:/config/tunarr
+      - /home/jeremy/Server/Docker/tunarr:/config/tunarr
       - /home/jeremy/Server/Mounts:/media
     devices:
       - /dev/dri:/dev/dri
@@ -220,7 +220,7 @@ services:
 #      - PGID=${PGID}
 #      - TZ=${TZ}
 #    volumes:
-#      - /home/jeremy/Server/Docker/containers/mediaserver/audarr:/config
+#      - /home/jeremy/Server/Docker/audarr:/config
 #      - /home/jeremy/Server/Downloads/Complete/Music:/data/downloads   # the SAME path your download client uses
 #      - /home/jeremy/Server/Mounts:/media
 #    ports:
@@ -240,7 +240,7 @@ services:
 #      - "8449:8449"
 #    volumes:
 #      - type: bind
-#        source: /home/jeremy/Server/Docker/containers/mediaserver/crowbarr   # existing private app directory
+#        source: /home/jeremy/Server/Docker/crowbarr   # existing private app directory
 #        target: /config
 #        bind:
 #          create_host_path: false

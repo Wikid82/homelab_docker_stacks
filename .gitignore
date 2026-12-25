@@ -1,23 +1,34 @@
-# Allowlist-style gitignore — ignore everything except compose files and .env
+# Allowlist: ignore everything at the top level, then re-include what belongs in git.
+# Service folders hold databases, tokens and keys, so they stay ignored.
+/*
 
+!/.gitignore
+!/.gitmodules
 
-# Allow compose files (any depth)
-!docker-compose*.yml
-!docker-compose*.yaml
+# Compose files and env templates
+!/docker-compose*.yml
+!/docker-compose*.yaml
+!/.env.example
+!/*.env.example
 
-# Allow .env files (any depth)
-!.env
-!*.env
+# Docs and editor settings
+!/*.md
+!/vscode-performance-settings.json
+!/renovate.json
+!/.vscode/
 
-# Ignore paths
-containers/mediaserver/**
-containers/monitoring/**
-containers/theshelter/**
-kometateam/**
-vps/**
+# Shared Claude settings and skills
+!/.claude/
+/.claude/*
+!/.claude/settings.json
+!/.claude/skills/
 
-# Ignored File Types
+# Never commit, wherever they are
 *.log
 *.sh
-containers/.env
-containers/orthrus_auth_key
+.env
+orthrus_auth_key
+
+# Scripts that VS Code tasks call (must come after *.sh)
+!/docker-compose-all.sh
+!/.vscode/update-ghcr-pat.sh

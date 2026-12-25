@@ -15,11 +15,11 @@ services:
       - VERSION=docker
       - PLEX_CLAIM=claim-aBgCiLt7buiGJQjCXRbr
     volumes:
-      - /home/jeremy/Server/Docker/containers/mediaserver/plex/config:/config
-      - /home/jeremy/Server/Docker/containers/mediaserver/plex/temp:/transcode
+      - /home/jeremy/Server/Docker/plex/config:/config
+      - /home/jeremy/Server/Docker/plex/temp:/transcode
       - /home/jeremy/Server/Mounts:/media
       - /home/jeremy/Server/Music:/music
-      - /home/jeremy/Server/Docker/containers/mediaserver/tunarr/xmltv.xml:/config/tunarr-xmltv.xml:ro
+      - /home/jeremy/Server/Docker/tunarr/xmltv.xml:/config/tunarr-xmltv.xml:ro
     devices:
       - /dev/dri:/dev/dri
       - /dev/bus/usb:/dev/bus/usb
@@ -51,6 +51,6 @@ services:
       TIDB_API_KEY: ${TIDB_API_KEY:-}
     volumes:
       # Must be writable: SQLite creates its -wal/-shm journal next to the database.
-      - "/home/jeremy/Server/Docker/containers/mediaserver/plex/config/Library/Application Support/Plex Media Server:/plex"
+      - "/home/jeremy/Server/Docker/plex/config/Library/Application Support/Plex Media Server:/plex"
       # Ledger, DB backups, undo journals, device identity. Must persist.
-      - /home/jeremy/Server/Docker/containers/mediaserver/plex-sync/state:/state
+      - /home/jeremy/Server/Docker/plex-sync/state:/state

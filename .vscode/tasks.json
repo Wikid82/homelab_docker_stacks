@@ -6,7 +6,7 @@
             "type": "shell",
             "command": "python3 .vscode/validate_metadata.py",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/kometateam/kometa/config/kometa_files"
+                "cwd": "${workspaceFolder}/kometa/config/kometa_files"
             },
             "group": "test",
             "presentation": {
@@ -18,7 +18,7 @@
                 "owner": "kometa",
                 "fileLocation": [
                     "relative",
-                    "/home/jeremy/Server/Docker/kometateam/kometa/config/kometa_files"
+                    "${workspaceFolder}/kometa/config/kometa_files"
                 ],
                 "pattern": {
                     "regexp": "^(.+\\.yml):(\\d+): (.+)$",
@@ -34,7 +34,7 @@
             "type": "shell",
             "command": "./update-ghcr-pat.sh",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/.vscode"
+                "cwd": "${workspaceFolder}/.vscode"
             },
             "group": "none",
             "presentation": {
@@ -51,7 +51,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh pull",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
+                "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
@@ -62,7 +62,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh up -d --remove-orphans",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
+                "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
@@ -73,7 +73,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh up -d --build",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
+                "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
@@ -84,7 +84,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh down",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
+                "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
@@ -95,7 +95,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh restart",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
+                "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
@@ -106,7 +106,7 @@
             "type": "shell",
             "command": "./docker-compose-all.sh start",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
+                "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
@@ -117,249 +117,11 @@
             "type": "shell",
             "command": "./docker-compose-all.sh stop",
             "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
+                "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
             "detail": "Stops running containers without removing them."
-        },
-
-        {
-            "label": "Docker Compose Pull (researcharr_dev)",
-            "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml pull",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
-            },
-            "group": "build",
-            "problemMatcher": [],
-            "detail": "Pulls the latest images for the researcharr_dev compose file."
-        },
-        {
-            "label": "Docker Compose Up (researcharr_dev)",
-            "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml up -d",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
-            },
-            "group": "build",
-            "problemMatcher": [],
-            "detail": "Starts all services in detached mode (researcharr_dev)."
-        },
-        {
-            "label": "Docker Compose Up & Build (researcharr_dev)",
-            "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml up -d --build",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
-            },
-            "group": "build",
-            "problemMatcher": [],
-            "detail": "Forces a rebuild and starts all services (researcharr_dev)."
-        },
-        {
-            "label": "Docker Compose Down (researcharr_dev)",
-            "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml down",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
-            },
-            "group": "build",
-            "problemMatcher": [],
-            "detail": "Stops and removes all services (researcharr_dev)."
-        },
-        {
-            "label": "Docker Compose Restart (researcharr_dev)",
-            "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml restart",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
-            },
-            "group": "build",
-            "problemMatcher": [],
-            "detail": "Restarts all services (researcharr_dev)."
-        },
-        {
-            "label": "Docker Compose Start (researcharr_dev)",
-            "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml start",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
-            },
-            "group": "build",
-            "problemMatcher": [],
-            "detail": "Starts existing containers for all services (researcharr_dev)."
-        },
-        {
-            "label": "Docker Compose Stop (researcharr_dev)",
-            "type": "shell",
-            "command": "docker compose -f /home/jeremy/Server/Docker/researcharr_dev/docker-compose.gluetun.yml stop",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/researcharr_dev"
-            },
-            "group": "build",
-            "problemMatcher": [],
-            "detail": "Stops running containers without removing them (researcharr_dev)."
-        },
-
-        {
-            "label": "Docker Compose Pull Both",
-            "dependsOn": [
-                "Docker Compose Pull",
-                "Docker Compose Pull (researcharr_dev)"
-            ],
-            "dependsOrder": "sequence",
-            "group": "build",
-            "detail": "Run docker compose pull in both the main containers dir and researcharr_dev in sequence."
-        },
-        {
-            "label": "Docker Compose Up Both",
-            "dependsOn": [
-                "Docker Compose Up",
-                "Docker Compose Up (researcharr_dev)"
-            ],
-            "dependsOrder": "sequence",
-            "group": "build",
-            "detail": "Run docker compose up in both locations in sequence."
-        },
-        {
-            "label": "Docker Compose Up & Build Both",
-            "dependsOn": [
-                "Docker Compose Up & Build",
-                "Docker Compose Up & Build (researcharr_dev)"
-            ],
-            "dependsOrder": "sequence",
-            "group": "build",
-            "detail": "Run docker compose up --build in both locations in sequence."
-        },
-        {
-            "label": "Docker Compose Down Both",
-            "dependsOn": [
-                "Docker Compose Down",
-                "Docker Compose Down (researcharr_dev)"
-            ],
-            "dependsOrder": "sequence",
-            "group": "build",
-            "detail": "Run docker compose down in both locations in sequence."
-        },
-        {
-            "label": "Docker Compose Restart Both",
-            "dependsOn": [
-                "Docker Compose Restart",
-                "Docker Compose Restart (researcharr_dev)"
-            ],
-            "dependsOrder": "sequence",
-            "group": "build",
-            "detail": "Run docker compose restart in both locations in sequence."
-        },
-        {
-            "label": "Docker Compose Start Both",
-            "dependsOn": [
-                "Docker Compose Start",
-                "Docker Compose Start (researcharr_dev)"
-            ],
-            "dependsOrder": "sequence",
-            "group": "build",
-            "detail": "Run docker compose start in both locations in sequence."
-        },
-        {
-            "label": "Docker Compose Stop Both",
-            "dependsOn": [
-                "Docker Compose Stop",
-                "Docker Compose Stop (researcharr_dev)"
-            ],
-            "dependsOrder": "sequence",
-            "group": "build",
-            "detail": "Run docker compose stop in both locations in sequence."
-        },
-
-        {
-            "label": "Resources: Quick Optimize",
-            "type": "shell",
-            "command": "./quick-optimize.sh",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
-            },
-            "group": "none",
-            "problemMatcher": [],
-            "detail": "Kill runaway processes and restart containers with optimized resource limits."
-        },
-        {
-            "label": "Resources: Show Usage",
-            "type": "shell",
-            "command": "./resource-manager.sh show",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
-            },
-            "group": "none",
-            "problemMatcher": [],
-            "detail": "Display current system and container resource usage."
-        },
-        {
-            "label": "Resources: Find Hogs",
-            "type": "shell",
-            "command": "./resource-manager.sh hogs",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
-            },
-            "group": "none",
-            "problemMatcher": [],
-            "detail": "Find CPU and memory consuming processes."
-        },
-        {
-            "label": "Resources: Kill Runaway Processes",
-            "type": "shell",
-            "command": "./resource-manager.sh kill-runaways",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
-            },
-            "group": "none",
-            "problemMatcher": [],
-            "detail": "Kill long-running pytest and other runaway processes."
-        },
-        {
-            "label": "Resources: Clean Docker",
-            "type": "shell",
-            "command": "./resource-manager.sh clean",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
-            },
-            "group": "none",
-            "problemMatcher": [],
-            "detail": "Clean unused Docker images, containers, and cache."
-        },
-        {
-            "label": "Resources: Restart Optimized Containers",
-            "type": "shell",
-            "command": "./resource-manager.sh restart",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
-            },
-            "group": "none",
-            "problemMatcher": [],
-            "detail": "Restart bazarr, plex, tubesync, and nzbget with new resource limits."
-        },
-        {
-            "label": "Resources: Interactive Manager",
-            "type": "shell",
-            "command": "./resource-manager.sh",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
-            },
-            "group": "none",
-            "problemMatcher": [],
-            "detail": "Launch interactive resource management menu."
-        },
-        {
-            "label": "Resources: Full Optimization",
-            "type": "shell",
-            "command": "./resource-manager.sh full",
-            "options": {
-                "cwd": "/home/jeremy/Server/Docker/containers"
-            },
-            "group": "none",
-            "problemMatcher": [],
-            "detail": "Run all optimizations: show usage, find hogs, kill runaways, clean, and restart."
         }
     ]
 }
