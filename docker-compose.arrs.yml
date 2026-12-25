@@ -1,6 +1,6 @@
 services:
   bazarr:
-    image: lscr.io/linuxserver/bazarr:development@sha256:0f56e7f0b2fadcc8597aec4cbff1325a99aa4e33374e82986b34c75b1fa454f4
+    image: linuxserver/bazarr:development@sha256:0f56e7f0b2fadcc8597aec4cbff1325a99aa4e33374e82986b34c75b1fa454f4
     container_name: bazarr
 #    mem_limit: 1g
 #    cpus: "0.5"
@@ -43,7 +43,7 @@ services:
 
 
   radarr:
-    image: lscr.io/linuxserver/radarr:develop@sha256:5e32c7d9ceaaac3b373dd2d3e7a2559ec908d45dc24589363d404e79d38dee01
+    image: linuxserver/radarr:develop@sha256:5e32c7d9ceaaac3b373dd2d3e7a2559ec908d45dc24589363d404e79d38dee01
     container_name: radarr
     networks:
       - homelab
