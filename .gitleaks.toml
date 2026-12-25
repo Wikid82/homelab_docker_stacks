@@ -1,0 +1,12 @@
+# Default gitleaks rules plus the secret types this stack uses.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "hardcoded-compose-secret"
+description = "Literal value on a password, token, key or claim setting"
+regex = '''(?i)(?:password|passwd|secret|token|api_?key|auth_?key|private_?key|preshared_?key|claim)[a-z0-9_]*["']?[ \t]*[:=][ \t]*["']?([^\s"'$<{/][^\s"'$]{7,})'''
+secretGroup = 1
+[[rules.allowlists]]
+# placeholders and plain booleans or words used as settings
+regexes = ['''(?i)^(?:your[-_].*|changeme.*|example.*|replace[-_].*|redacted|masked|true|false)$''']

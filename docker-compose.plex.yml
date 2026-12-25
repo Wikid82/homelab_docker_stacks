@@ -13,7 +13,7 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
       - VERSION=docker
-      - PLEX_CLAIM=claim-aBgCiLt7buiGJQjCXRbr
+      - PLEX_CLAIM=${PLEX_CLAIM:-}
     volumes:
       - /home/jeremy/Server/Docker/plex/config:/config
       - /home/jeremy/Server/Docker/plex/temp:/transcode

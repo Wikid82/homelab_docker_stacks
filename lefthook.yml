@@ -1,0 +1,23 @@
+# Secret blocking for this repo. Run `lefthook install` once in every clone.
+# Needs gitleaks on PATH; a missing binary fails the hook rather than skipping it.
+# Only git data is scanned, never the service folders on disk.
+pre-commit:
+  commands:
+    secret-files:
+      run: |
+        bad=$(git diff --cached --name-only --diff-filter=ACMR \
+          | grep -E '(^|/)(\.env(\..+)?|[^/]+\.env|orthrus_auth_key|[^/]+\.(pem|key))$' \
+          | grep -vE '\.example$')
+        if [ -n "$bad" ]; then
+          echo "Blocked, these files hold secrets:"
+          echo "$bad"
+          exit 1
+        fi
+    gitleaks:
+      run: gitleaks git --staged --redact --no-banner --verbose .
+
+pre-push:
+  commands:
+    gitleaks:
+      # Every commit that no remote has yet, including ones made with --no-verify.
+      run: gitleaks git --log-opts="HEAD --not --remotes" --redact --no-banner --verbose .
