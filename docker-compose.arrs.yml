@@ -172,26 +172,6 @@ services:
 
 
 
-  tunarr:
-    image: chrisbenincasa/tunarr:latest@sha256:d6e1db1ca5c560d30c76539acd5a39da75f40ebb5729c23fd9a53deab25af8bf
-    container_name: tunarr
-    network_mode: host 
-    restart: unless-stopped
-#    ports:
-#      - 8000:8000
-    environment:
-      #- LOG_LEVEL=${TUNARR_LOG_LEVEL:-INFO}
-      # Replace this with your timezone to ensure accurate guide
-      # data and scheduling.
-      - TZ=America/New_York
-    volumes:
-      # Choose a path on your host to map to /config/tunarr. This ensures
-      # that restarting the container will not delete your settings or DB.
-      - /home/jeremy/Server/Docker/tunarr:/config/tunarr
-      - /home/jeremy/Server/Mounts:/media
-    devices:
-      - /dev/dri:/dev/dri
-
 #  crowbarr:
 #    image: ghcr.io/amanofvaly/crowbarr:latest
 #    container_name: crowbarr
