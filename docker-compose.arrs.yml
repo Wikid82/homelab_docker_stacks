@@ -83,28 +83,8 @@ services:
           - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde, USB TDAS)
             rate: "30mb"
 
-
-#  renamarr:
-#      image: ghcr.io/hollanbm/renamarr:latest
-#      container_name: renamarr
-#      networks:
-#        - homelab
-#      environment:
-#        PGID: ${PGID}
-#       PUID: ${PUID}
-#        TZ: ${TZ}
-#      volumes:
-#        - /home/jeremy/Server/Docker/renamearr/config.yml:/config/config.yml:ro
-#       - /home/jeremy/Server/Docker/renamearr:/config/
-#      depends_on:
-#        radarr:
-#          condition: service_started
-#        sonarr:
-#          condition: service_started
-#     restart: unless-stopped
-
   sonarr:
-    image: linuxserver/sonarr:develop
+    image: linuxserver/sonarr:develop@sha256:32c580d56da3fd982399f559d265301c72829fabddddf43e9403ae13a72772c1
     container_name: sonarr
     networks:
       - homelab
