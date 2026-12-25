@@ -1,6 +1,6 @@
 services:
   bazarr:
-    image: lscr.io/linuxserver/bazarr:development
+    image: lscr.io/linuxserver/bazarr:development@sha256:0f56e7f0b2fadcc8597aec4cbff1325a99aa4e33374e82986b34c75b1fa454f4
     container_name: bazarr
 #    mem_limit: 1g
 #    cpus: "0.5"
