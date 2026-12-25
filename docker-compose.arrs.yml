@@ -173,7 +173,7 @@ services:
 
 
   tunarr:
-    image: chrisbenincasa/tunarr:latest
+    image: chrisbenincasa/tunarr:latest@sha256:d6e1db1ca5c560d30c76539acd5a39da75f40ebb5729c23fd9a53deab25af8bf
     container_name: tunarr
     network_mode: host 
     restart: unless-stopped
@@ -191,21 +191,6 @@ services:
       - /home/jeremy/Server/Mounts:/media
     devices:
       - /dev/dri:/dev/dri
-
-#  audarr:
-#    image: ghcr.io/apristel/audarr:latest
-#    container_name: audarr
-#    environment:
-#      - PUID=${PUID}                 # the owner of your music library
-#      - PGID=${PGID}
-#      - TZ=${TZ}
-#    volumes:
-#      - /home/jeremy/Server/Docker/audarr:/config
-#      - /home/jeremy/Server/Downloads/Complete/Music:/data/downloads   # the SAME path your download client uses
-#      - /home/jeremy/Server/Mounts:/media
-#    ports:
-#      - "8690:8690"
-#    restart: unless-stopped
 
 #  crowbarr:
 #    image: ghcr.io/amanofvaly/crowbarr:latest
