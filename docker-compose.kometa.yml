@@ -1,7 +1,7 @@
 services:
 
   imagemaide:
-    image: kometateam/imagemaid:latest
+    image: kometateam/imagemaid:latest@sha256:daf987640f79d3f15ff2b68a164521c7f658d60f4997666934da2fb06249d4d9
     container_name: imagemaid
     environment:
       PGID: ${PGID}
@@ -17,7 +17,7 @@ services:
 
 
   kometa:
-    image: kometateam/kometa:nightly
+    image: kometateam/kometa:latest@sha256:4e45d12ca8cb21b5a47a25917542dbb305fc0c76a366bc692ae9490da35d168d
     container_name: kometa
     mem_limit: 1g
     cpus: "0.5"
