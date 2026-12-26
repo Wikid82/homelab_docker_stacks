@@ -45,7 +45,7 @@ services:
       - /dev/dri:/dev/dri
 
   tidb-plex-sync:
-    image: ghcr.io/theintrodb/plex-sync:latest@ sha256:e380b69af475d10bdafe3c776a5efa4856f10a27ee87f3d95d8c628cba87c9be 
+    image: ghcr.io/theintrodb/plex-sync:latest@sha256:e380b69af475d10bdafe3c776a5efa4856f10a27ee87f3d95d8c628cba87c9be 
     container_name: tidb-plex-sync
     # Plex runs with network_mode: host, so share the host network to reach it.
     network_mode: host
