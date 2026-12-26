@@ -35,26 +35,26 @@ services:
       weight: 50             # default is 500; requires BFQ scheduler on cgroup v2
       device_read_bps:
         - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda) - protect OS/Nextcloud while FileFlows reads/writes media
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5001b444a65389ae   # Downloads/FFTemp SSD (sdb) - FFTemp lives here
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x50014ee2bcd948f2   # Media1 (sdc, USB TDAS)
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5000c500d431ee38   # Media3 (sdd, USB TDAS)
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde, USB TDAS)
-          rate: "30mb"
+          rate: "15mb"
       device_write_bps:
         - path: /dev/disk/by-id/wwn-0x500a0751e99215aa   # root SSD (sda) - protect OS/Nextcloud while FileFlows reads/writes media
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5001b444a65389ae   # Downloads/FFTemp SSD (sdb) - FFTemp lives here
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x50014ee2bcd948f2   # Media1 (sdc, USB TDAS)
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5000c500d431ee38   # Media3 (sdd, USB TDAS)
-          rate: "30mb"
+          rate: "15mb"
         - path: /dev/disk/by-id/wwn-0x5000c500f756c8f9   # Media2 (sde, USB TDAS)
-          rate: "30mb"
+          rate: "15mb"
 
 networks:
   homelab:
