@@ -1,0 +1,41 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  yamllint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: pipx run yamllint==1.38.0 --strict .
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: docker compose config
+        run: |
+          # Variable names come from .env.example. A variable missing there
+          # fails the job, which also catches typos in ${VARS}.
+          status=0
+          check() {
+            if ! out=$(docker compose --env-file .env.example "$@" config -q 2>&1) ||
+               grep -q 'variable is not set' <<<"$out"; then
+              echo "::error::docker compose config failed: $*"
+              echo "$out"
+              status=1
+            fi
+          }
+          all=()
+          for f in docker-compose*.yml; do
+            check -f "$f"
+            all+=(-f "$f")
+          done
+          check "${all[@]}"
+          exit $status

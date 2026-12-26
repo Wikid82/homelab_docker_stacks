@@ -32,7 +32,7 @@ services:
 secrets:
   orthrus_auth_key:
     file: /home/jeremy/Server/Docker/orthrus_auth_key
-      
+
 networks:
   homelab:
     name: homelab

@@ -17,6 +17,8 @@
 !/renovate.json
 !/lefthook.yml
 !/.gitleaks.toml
+!/.yamllint.yml
+!/.github/
 !/.vscode/
 
 # Shared Claude settings and skills
