@@ -1,3 +1,5 @@
+name: orthrus
+
 services:
   orthrus:
     image: styxworks/orthrus:dev
