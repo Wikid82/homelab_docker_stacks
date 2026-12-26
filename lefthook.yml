@@ -1,8 +1,19 @@
-# Secret blocking for this repo. Run `lefthook install` once in every clone.
-# Needs gitleaks on PATH; a missing binary fails the hook rather than skipping it.
-# Only git data is scanned, never the service folders on disk.
+# Secret blocking and YAML linting for this repo. Run `lefthook install` once in every clone.
+# Needs gitleaks and yamllint on PATH; a missing binary fails the hook rather than skipping it.
+# Only git data is checked, never the service folders on disk.
 pre-commit:
   commands:
+    yamllint:
+      glob: "*.{yml,yaml}"
+      # yamllint cannot fix anything itself, so strip trailing whitespace and CRLF
+      # and add a missing final newline first. Then lint like CI does.
+      run: |
+        for f in {staged_files}; do
+          sed -i 's/[[:space:]]*$//' "$f" || exit 1
+          [ -z "$(tail -c1 "$f")" ] || echo >> "$f"
+        done
+        yamllint --strict {staged_files}
+      stage_fixed: true
     secret-files:
       run: |
         bad=$(git diff --cached --name-only --diff-filter=ACMR \
