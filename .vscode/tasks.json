@@ -49,79 +49,79 @@
         {
             "label": "Docker Compose Pull",
             "type": "shell",
-            "command": "./docker-compose-all.sh pull",
+            "command": "docker compose -f docker-compose.orthrus.yml pull",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
-            "detail": "Pulls the latest images for all services."
+            "detail": "Pulls the latest images for Orthrus."
         },
         {
             "label": "Docker Compose Up",
             "type": "shell",
-            "command": "./docker-compose-all.sh up -d --remove-orphans",
+            "command": "docker compose -f docker-compose.orthrus.yml up -d --remove-orphans",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
-            "detail": "Starts all services in detached mode."
+            "detail": "Starts the Orthrus service in detached mode."
         },
         {
             "label": "Docker Compose Up & Build",
             "type": "shell",
-            "command": "./docker-compose-all.sh up -d --build",
+            "command": "docker compose -f docker-compose.orthrus.yml up -d --build",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
-            "detail": "Forces a rebuild and starts all services."
+            "detail": "Forces a rebuild and starts the Orthrus service."
         },
         {
             "label": "Docker Compose Down",
             "type": "shell",
-            "command": "./docker-compose-all.sh down",
+            "command": "docker compose -f docker-compose.orthrus.yml down",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
-            "detail": "Stops and removes all services."
+            "detail": "Stops and removes the Orthrus service."
         },
         {
             "label": "Docker Compose Restart",
             "type": "shell",
-            "command": "./docker-compose-all.sh restart",
+            "command": "docker compose -f docker-compose.orthrus.yml restart",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
-            "detail": "Restarts all services."
+            "detail": "Restarts the Orthrus service."
         },
         {
             "label": "Docker Compose Start",
             "type": "shell",
-            "command": "./docker-compose-all.sh start",
+            "command": "docker compose -f docker-compose.orthrus.yml start",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
-            "detail": "Starts existing containers for all services."
+            "detail": "Starts existing containers for Orthrus."
         },
         {
             "label": "Docker Compose Stop",
             "type": "shell",
-            "command": "./docker-compose-all.sh stop",
+            "command": "docker compose -f docker-compose.orthrus.yml stop",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
             "group": "build",
             "problemMatcher": [],
-            "detail": "Stops running containers without removing them."
+            "detail": "Stops the Orthrus container without removing it."
         }
     ]
 }
