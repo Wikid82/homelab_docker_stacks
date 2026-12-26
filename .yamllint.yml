@@ -1,0 +1,10 @@
+extends: default
+rules:
+  line-length: disable
+  document-start: disable
+  comments: disable
+  comments-indentation: disable
+  indentation: disable
+  empty-lines: disable
+  truthy:
+    check-keys: false
