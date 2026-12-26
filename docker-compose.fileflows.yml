@@ -15,9 +15,9 @@ services:
     ports:
       - 19200:5000
     environment:
-      PGID: ${PGID}
-      PUID: ${PUID}
-      TZ: ${TZ}
+      PGID: ${PGID:-984}
+      PUID: ${PUID:-1000}
+      TZ: ${TZ:-America/New_York}
       TempPathHost: /home/jeremy/Server/FFTemp
     volumes:
       - /home/jeremy/Server/FFTemp:/temp

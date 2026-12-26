@@ -7,9 +7,9 @@ services:
     container_name: orthrus-dev
 #    profiles: ["orthrus"]
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-984}
+      - TZ=${TZ:-America/New_York}
       - ORTHRUS_SERVER_URL=${ORTHRUS_SERVER_URL}
       - ORTHRUS_AGENT_ID=${ORTHRUS_AGENT_ID}
       # The agent reads its key from the orthrus_auth_key file (a Compose secret, below) before it drops privileges.
@@ -18,7 +18,7 @@ services:
     secrets:
       - orthrus_auth_key
     volumes:
-      - ${DOCKER_SOCK}:/var/run/docker.sock:ro
+      - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock:ro
     networks:
       - homelab
     healthcheck:

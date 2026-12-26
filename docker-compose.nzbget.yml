@@ -16,9 +16,9 @@ services:
         - /home/jeremy/Server/Downloads/Complete/Series:/finished/Shows
         - /home/jeremy/Server/Downloads/intermediate:/intermediate
       environment:
-        PUID: ${PUID}
-        PGID: ${PGID}
-        TZ: ${TZ}
+        PUID: ${PUID:-1000}
+        PGID: ${PGID:-984}
+        TZ: ${TZ:-America/New_York}
       blkio_config:
         weight: 50             # default is 500; requires BFQ scheduler on cgroup v2
         device_read_bps:

@@ -10,9 +10,9 @@ services:
     ports:
       - 6767:6767
     environment:
-      PGID: ${PGID}
-      PUID: ${PUID}
-      TZ: ${TZ}
+      PGID: ${PGID:-984}
+      PUID: ${PUID:-1000}
+      TZ: ${TZ:-America/New_York}
     volumes:
       - /home/jeremy/Server/Docker/bazarr:/config
       - /home/jeremy/Server/Mounts:/media
@@ -50,9 +50,9 @@ services:
     ports:
       - 7878:7878
     environment:
-      PGID: ${PGID}
-      PUID: ${PUID}
-      TZ: ${TZ}
+      PGID: ${PGID:-984}
+      PUID: ${PUID:-1000}
+      TZ: ${TZ:-America/New_York}
     volumes:
       - /home/jeremy/Server/Docker/radarr:/config
       - /home/jeremy/Server/Downloads/Complete/Movies:/finished/Movies
@@ -91,9 +91,9 @@ services:
     ports:
       - 8989:8989
     environment:
-      PGID: ${PGID}
-      PUID: ${PUID}
-      TZ: ${TZ}
+      PGID: ${PGID:-984}
+      PUID: ${PUID:-1000}
+      TZ: ${TZ:-America/New_York}
     volumes:
       - /home/jeremy/Server/Docker/sonarr:/config
       - /home/jeremy/Server/Downloads/Complete/Series:/finished/Shows
@@ -136,10 +136,11 @@ services:
       - 4848:4848
     volumes:
       - /home/jeremy/Server/Docker/tubesync:/config
+      - /home/jeremy/Server/Downloads/TubeSync:/downloads
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-984}
+      TZ: ${TZ:-America/New_York}
     logging:
       driver: "json-file"
       options:

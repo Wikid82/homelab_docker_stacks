@@ -9,9 +9,9 @@ services:
 #      - 32400:32400
     environment:
       - HOSTNAME=mediacenter
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-984}
+      - TZ=${TZ:-America/New_York}
       - VERSION=docker
       - PLEX_CLAIM=${PLEX_CLAIM:-}
     volumes:
@@ -49,7 +49,7 @@ services:
     container_name: tidb-plex-sync
     # Plex runs with network_mode: host, so share the host network to reach it.
     network_mode: host
-    user: "${PUID}:${PGID}"
+    user: "${PUID:-1000}:${PGID:-984}"
     command: ["schedule", "--yes", "--skip-session-check"]
     restart: unless-stopped
     # Only run alongside Plex; restart this container whenever Plex restarts.
@@ -58,7 +58,7 @@ services:
         condition: service_started
         restart: true
     environment:
-      TZ: ${TZ}
+      TZ: ${TZ:-America/New_York}
       PLEX_URL: http://127.0.0.1:32400
       PLEX_TOKEN: ${PLEX_TOKEN}
       PLEX_DB: "/plex/Plug-in Support/Databases/com.plexapp.plugins.library.db"

@@ -4,9 +4,9 @@ services:
     image: kometateam/imagemaid:latest@sha256:daf987640f79d3f15ff2b68a164521c7f658d60f4997666934da2fb06249d4d9
     container_name: imagemaid
     environment:
-      PGID: ${PGID}
-      PUID: ${PUID}
-      TZ: ${TZ}
+      PGID: ${PGID:-984}
+      PUID: ${PUID:-1000}
+      TZ: ${TZ:-America/New_York}
     volumes:
       - /home/jeremy/Server/Docker/pleximagemaid:/config:rw
       - "/home/jeremy/Server/Docker/plex/config/Library/Application Support/Plex Media Server:/plex"
@@ -26,9 +26,9 @@ services:
       KOMETA_RUN: false
       KOMETA_TEST: false
       KOMETA_TIME: 06:00
-      PGID: ${PGID}
-      PUID: ${PUID}
-      TZ: ${TZ}
+      PGID: ${PGID:-984}
+      PUID: ${PUID:-1000}
+      TZ: ${TZ:-America/New_York}
     volumes:
       - /home/jeremy/Server/Docker/kometa/config:/config
     restart: unless-stopped
